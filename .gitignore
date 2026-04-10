@@ -1,0 +1,6 @@
+.env
+.firebase
+.supabase
+supabase/.temp
+__pycache__/
+*.pyc

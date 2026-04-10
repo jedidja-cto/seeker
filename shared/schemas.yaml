@@ -1,0 +1,48 @@
+schemas:
+  profile:
+    description: Core user profile payload stored in Supabase.
+    required:
+      - user_id
+      - email
+      - persona_name
+    properties:
+      user_id: uuid
+      email: email
+      display_name: string
+      persona_name: string
+      summary: string
+      preferences: object
+
+  job_lead:
+    description: Job lead payload captured from scraper pipelines.
+    required:
+      - user_id
+      - source
+      - title
+      - company
+      - url
+    properties:
+      user_id: uuid
+      source: string
+      external_id: string
+      title: string
+      company: string
+      location: string
+      url: uri
+      description: string
+      compensation: object
+      metadata: object
+
+  market_insight:
+    description: Labor market insight object derived from scraped data and LLM enrichment.
+    required:
+      - user_id
+      - insight_type
+      - title
+      - content
+    properties:
+      user_id: uuid
+      insight_type: string
+      title: string
+      content: object
+      source_window: daterange

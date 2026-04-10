@@ -1,0 +1,32 @@
+personas:
+  - name: Technical
+    target_roles:
+      - Software Engineer
+      - Backend Engineer
+      - Platform Engineer
+    search_keywords:
+      - python
+      - fastapi
+      - cloud infrastructure
+      - developer platform
+      - backend systems
+    cv_summary_template: >
+      Results-driven engineering professional with deep experience building reliable
+      backend systems, API platforms, and automation workflows. Emphasize delivery,
+      scalability, and measurable operational impact.
+
+  - name: Management
+    target_roles:
+      - Engineering Manager
+      - Technical Program Manager
+      - Product Operations Lead
+    search_keywords:
+      - team leadership
+      - program delivery
+      - stakeholder management
+      - strategic planning
+      - operations excellence
+    cv_summary_template: >
+      Strategic people and delivery leader with a record of growing teams,
+      aligning stakeholders, and executing high-impact initiatives. Highlight
+      cross-functional leadership, decision quality, and business outcomes.

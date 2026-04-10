@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>seeker-com Mission Control</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-kicker">seeker-com</span>
+          <h1>Mission Control</h1>
+          <p>Review tailored leads, refine the final CV, and approve with confidence.</p>
+        </div>
+        <div class="status-panel">
+          <div class="status-card">
+            <span class="status-label">Review Queue</span>
+            <strong id="job-count">0 tailored jobs</strong>
+          </div>
+          <div class="status-card">
+            <span class="status-label">Market Signals</span>
+            <strong id="insight-count">0 live insights</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="ticker-panel">
+        <div class="ticker-label">Market Intelligence</div>
+        <div class="ticker-window">
+          <div class="ticker-track" id="market-ticker">
+            <span class="ticker-item">Loading latest salary and regional demand signals...</span>
+          </div>
+        </div>
+      </section>
+
+      <main class="dashboard-grid">
+        <aside class="job-feed panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Tailored Leads</span>
+              <h2>Job Feed</h2>
+            </div>
+            <button class="ghost-button" id="refresh-button" type="button">Refresh</button>
+          </div>
+
+          <label class="filter-field" for="user-id-input">
+            <span>User ID</span>
+            <div class="filter-row">
+              <input
+                id="user-id-input"
+                type="text"
+                placeholder="Paste the user UUID to load tailored jobs"
+                autocomplete="off"
+              />
+              <button id="load-button" type="button">Load</button>
+            </div>
+          </label>
+
+          <div class="job-list" id="job-list">
+            <div class="empty-state">
+              <h3>No jobs loaded</h3>
+              <p>Enter a user UUID to fetch tailored jobs ready for review.</p>
+            </div>
+          </div>
+        </aside>
+
+        <section class="editor-panel panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Review Workspace</span>
+              <h2 id="editor-title">Select a job</h2>
+            </div>
+            <div class="editor-actions">
+              <span class="job-meta" id="editor-meta">Awaiting selection</span>
+              <button id="approve-button" class="approve-button" type="button" disabled>
+                Approve &amp; Finalize
+              </button>
+            </div>
+          </div>
+
+          <div class="split-view">
+            <article class="split-pane">
+              <div class="pane-head">
+                <span class="eyebrow">Scraped Source</span>
+                <h3>Job Description</h3>
+              </div>
+              <div class="job-description" id="job-description">
+                Select a tailored lead from the job feed to inspect the original job brief.
+              </div>
+            </article>
+
+            <section class="split-pane">
+              <div class="pane-head">
+                <span class="eyebrow">Final Draft</span>
+                <h3>Tailored CV</h3>
+              </div>
+              <textarea
+                id="tailored-editor"
+                placeholder="The tailored CV text will appear here for final editing."
+                spellcheck="true"
+              ></textarea>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="job-item-template">
+      <button class="job-card" type="button">
+        <div class="job-card-top">
+          <div>
+            <strong class="job-card-title"></strong>
+            <div class="job-card-company"></div>
+          </div>
+          <span class="job-card-status">tailored</span>
+        </div>
+        <div class="job-card-meta"></div>
+        <p class="job-card-preview"></p>
+      </button>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>

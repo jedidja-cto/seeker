@@ -1,0 +1,24 @@
+app:
+  name: seeker-com
+  environment: development
+  log_level: INFO
+
+firebase:
+  project_id: seeker-com
+  hosting_site: seeker-com
+  repo_url: https://github.com/jedidja-cto/seeker.git
+
+supabase:
+  url: ${SUPABASE_URL}
+  publishable_key: ${SUPABASE_PUBLISHABLE_KEY}
+  service_role_key: ${SUPABASE_SERVICE_ROLE_KEY}
+  schema: public
+
+apify:
+  api_token: ${APIFY_API_TOKEN}
+  timeout_seconds: 120
+
+gemini:
+  api_key: ${GEMINI_API_KEY}
+  model: gemini-1.5-flash
+  temperature: 0.2

@@ -1,0 +1,10 @@
+.env
+.git
+.github
+.firebase
+__pycache__/
+*.pyc
+firebase/
+docs/
+scripts/
+supabase/

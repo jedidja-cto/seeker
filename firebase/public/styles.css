@@ -1,0 +1,352 @@
+:root {
+  --bg: #07110f;
+  --panel: rgba(10, 19, 17, 0.84);
+  --panel-border: rgba(132, 156, 148, 0.18);
+  --text: #e8f3ef;
+  --muted: #95a8a1;
+  --emerald: #3ddc97;
+  --emerald-soft: rgba(61, 220, 151, 0.14);
+  --shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(61, 220, 151, 0.16), transparent 32%),
+    radial-gradient(circle at top right, rgba(109, 140, 161, 0.12), transparent 26%),
+    linear-gradient(180deg, #06100d 0%, #091411 38%, #050909 100%);
+  color: var(--text);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(1440px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 40px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 24px;
+  border: 1px solid var(--panel-border);
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(12, 21, 19, 0.95), rgba(18, 30, 27, 0.82));
+  box-shadow: var(--shadow);
+}
+
+.brand-kicker,
+.eyebrow,
+.ticker-label,
+.status-label {
+  display: inline-block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+
+.brand h1,
+.panel-head h2,
+.pane-head h3 {
+  margin: 8px 0 0;
+}
+
+.brand p {
+  margin: 10px 0 0;
+  max-width: 54ch;
+  color: var(--muted);
+}
+
+.status-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(160px, 1fr));
+  gap: 14px;
+  align-self: start;
+}
+
+.status-card,
+.panel,
+.ticker-panel {
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  backdrop-filter: blur(18px);
+}
+
+.status-card {
+  padding: 16px;
+  border-radius: 18px;
+}
+
+.status-card strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 1rem;
+}
+
+.ticker-panel {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 16px;
+  align-items: center;
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.ticker-window {
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker-track {
+  display: inline-flex;
+  gap: 18px;
+  min-width: 100%;
+  animation: ticker-scroll 28s linear infinite;
+}
+
+.ticker-item {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.panel {
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.panel-head,
+.pane-head,
+.editor-actions,
+.filter-row,
+.job-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.filter-field {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.filter-field span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid rgba(132, 156, 148, 0.16);
+  border-radius: 16px;
+  background: rgba(7, 13, 11, 0.9);
+  color: var(--text);
+}
+
+input {
+  padding: 14px 16px;
+}
+
+textarea {
+  min-height: 580px;
+  resize: vertical;
+  padding: 18px;
+  line-height: 1.55;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 16px;
+  color: var(--text);
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  transform: none;
+}
+
+.ghost-button {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+#load-button,
+.approve-button {
+  background: linear-gradient(135deg, #28c57d, #177c53);
+}
+
+.job-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+  max-height: 760px;
+  overflow: auto;
+  padding-right: 6px;
+}
+
+.job-card {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 16px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(20, 31, 28, 0.95), rgba(12, 20, 18, 0.95));
+}
+
+.job-card.active {
+  border-color: rgba(61, 220, 151, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(61, 220, 151, 0.16);
+}
+
+.job-card-title {
+  display: block;
+  font-size: 1rem;
+}
+
+.job-card-company,
+.job-card-meta,
+.job-card-preview,
+.job-meta,
+.empty-state p {
+  color: var(--muted);
+}
+
+.job-card-status {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.job-card-preview {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.split-view {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.95fr) minmax(320px, 1.05fr);
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.split-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.job-description {
+  min-height: 580px;
+  padding: 18px;
+  border: 1px solid rgba(132, 156, 148, 0.16);
+  border-radius: 18px;
+  background: rgba(7, 13, 11, 0.9);
+  color: #d8e6e1;
+  line-height: 1.65;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+.empty-state {
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.empty-state h3 {
+  margin-top: 0;
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 1100px) {
+  .dashboard-grid,
+  .split-view,
+  .topbar,
+  .ticker-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    display: grid;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    width: min(100% - 20px, 1440px);
+    padding-top: 14px;
+  }
+
+  .panel,
+  .topbar,
+  .ticker-panel {
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .status-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-row,
+  .editor-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  textarea,
+  .job-description {
+    min-height: 360px;
+  }
+}
